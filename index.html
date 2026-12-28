@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiches recettes pizzas</title>
+<style>
+:root{--ink:#202020;--muted:#6b6b6b;--line:#e6e2dc;--bg:#f4f2ee;--accent:#b3262d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Arial,sans-serif}header{background:#202020;color:#fff;padding:26px 18px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:7px 0 0;color:#ddd;font-size:14px}main{max-width:980px;margin:auto;padding:20px 16px 40px}.tools{display:flex;gap:10px;align-items:center;margin-bottom:16px}input{width:100%;padding:14px;border:1px solid #d8d4ce;border-radius:12px;background:white;font:inherit}.count{font-size:13px;color:var(--muted);white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}.pizza{border:1px solid var(--line);border-radius:13px;background:#fff;padding:16px 14px;text-align:left;font:600 16px system-ui;cursor:pointer;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:8px}.pizza span:last-child{color:var(--accent);font-size:20px}.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}.overlay.open{display:flex}.dialog{width:min(560px,100%);max-height:92vh;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.dialog-head{padding:19px 20px 14px;background:#202020;color:#fff}.dialog-head h2{margin:0;font-size:24px}.dialog-head p{margin:4px 0 0;color:#ddd;font-size:13px}.content{padding:17px 20px;overflow:auto}.sizebar{display:flex;gap:8px;margin-bottom:15px}.sizebar button{flex:1;padding:10px;border:1px solid #ddd;border-radius:9px;background:#f6f5f2;font:600 14px system-ui;cursor:pointer}.sizebar button.active{background:#202020;color:white}.recipe{border:1px solid var(--line);border-radius:12px;overflow:hidden}.recipe-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #eee}.recipe-row:nth-child(even){background:#faf9f7}.amount{font-weight:700;white-space:nowrap;color:#8f2026}.note{color:var(--muted);font-size:13px}.footer{padding:13px 20px 18px;border-top:1px solid var(--line)}.close{width:100%;border:0;border-radius:11px;background:var(--accent);color:white;padding:14px;font:700 15px system-ui;cursor:pointer}@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pizza{padding:13px 11px;font-size:14px}.content{padding:14px}}
+</style></head>
+<body><header><h1>FICHES RECETTES</h1><p>Choisis une pizza pour afficher sa recette et ses grammages</p></header>
+<main><div class="tools"><input id="search" type="search" placeholder="Rechercher une pizza…" aria-label="Rechercher une pizza"><span class="count" id="count"></span></div><section class="grid" id="grid"></section></main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle"></h2><p>Recette et grammages</p></div><div class="content"><div class="sizebar"><button class="active" data-size="29">Taille 29</button><button data-size="33">Taille 33</button></div><div class="recipe" id="recipe"></div><p class="note" id="note"></p></div><div class="footer"><button class="close" id="close">FERMER</button></div></div></div>
+<script>
+const names=["3 Chocos","3 Chocos ananas","4 fromages","Bolognaise","Burger","Calzone","Campagnarde","7 fromaggio","Chèvre","Chorizo","Dauphinoise","Délicieuse","Fermière","Fromage","Indiana","Jambon","Kebab","Kiosque","La Flamme","Morfale","Napolitaine","New York","Nordique","Orientale","Pacific","Poulet miel","Provençale","Racletta","Reine","Royale","Royale barbecue","Calvados","Savoyarde","Stravaganza","Tepakap","Texane","Tropicale","Végétarienne","Villageoise"];
+const recipes={
+"Provençale":[["Tomates fraîches","1 tomate","1,5 tomate"],["Persillade","6 g","10 g"],["Herbes de Provence","4 g","6 g"]],
+"Reine":[["Jambon","2 demi-tranches","3 demi-tranches"],["Champignons","80 g","100 g"]],
+"Campagnarde":[["Lardons","100 g","120 g"],["Crème fraîche","50 g","60 g"],["Persillade","6 g","10 g"]],
+"Chèvre":[["Chèvre","5 demi-tranches","7 demi-tranches"],["Miel","25 g","30 g"]],
+"Tropicale":[["Jambon","3 demi-tranches","4 demi-tranches"],["Ananas","8 morceaux","10 morceaux"],["Crème fraîche","60 g","70 g"]],
+"Végétarienne":[["Champignons","80 g","100 g"],["Cœur d'artichaut","1","1"],["Tomate","3 tranches","4 tranches"],["Poivrons","50 g","70 g"]],
+"Chorizo":[["Chorizo","20 rondelles","30 rondelles"],["Oignons","18 g","25 g"],["Poivrons","50 g","70 g"]],
+"Orientale":[["Merguez","100 g","120 g"],["Oignons","18 g","25 g"],["Poivrons","50 g","70 g"]],
+"Calzone":[["Jambon","3 demi-tranches","4 demi-tranches"],["Œuf","1","1"],["Crème fraîche","60 g","70 g"]],
+"Fermière":[["Jambon","3 demi-tranches","4 demi-tranches"],["Œuf","1","2"],["Crème fraîche","60 g","70 g"]],
+"4 fromages":[["Roquefort","50 g","60 g"],["Parmesan","1 cuillère","2 cuillères"]],
+"Royale":[["Jambon","2 demi-tranches","3 demi-tranches"],["Champignons","80 g","100 g"],["Œuf","1","1"],["Artichauts","1","1"],["Poivrons","50 g","70 g"]],
+"Savoyarde":[["Lardons","40 g","60 g"],["Pommes de terre","140 g","160 g"],["Reblochon","5 morceaux","7 morceaux"],["Crème fraîche","60 g","70 g"]],
+"Nordique":[["Saumon","70 g","90 g"],["Crème fraîche","60 g","70 g"]],
+"Kiosque":[["Lardons","40 g","60 g"],["Merguez","40 g","50 g"],["Chorizo","6 rondelles","8 rondelles"],["Jambon","1 demi-tranche","2 demi-tranches"],["Œuf","1","1"]],
+"Délicieuse":[["Champignons","80 g","100 g"],["Lardons","50 g","70 g"],["Chorizo","6 rondelles","8 rondelles"],["Poivrons","50 g","70 g"],["Persillade","6 g","10 g"],["Crème fraîche","60 g","80 g"]],
+"Kebab":[["Viande kebab","120 g","150 g"],["Oignons","18 g","25 g"],["Sauce kebab","60 g","80 g"]],
+"Texane":[["Viande hachée","1/2 doseur","1 doseur (200 ml)"],["Chorizo","6 rondelles","8 rondelles"],["Oignons","18 g","25 g"],["Œuf","1","1"]],
+"Tepakap":[["Lardons","40 g","60 g"],["Merguez","40 g","55 g"],["Chorizo","6 rondelles","8 rondelles"],["Jambon","1 demi-tranche","2 demi-tranches"],["Épices","2 g","3 g"],["Sauce samouraï","30 g","50 g"]],
+"Burger":[["Viande hachée","1 doseur (200 ml)","1 doseur (250 ml)"],["Cheddar","4 demi-tranches","6 demi-tranches"],["Sauce burger","60 g","80 g"],["Cornichons","5 rondelles","7 rondelles"]],
+"Poulet miel":[["Poulet","120 g","140 g"],["Chèvre","1 tranche","1 tranche"],["Miel","25 g","30 g"],["Crème fraîche","60 g","80 g"]],
+"Dauphinoise":[["Crème fraîche","80 g","100 g"],["Pommes de terre","140 g","160 g"],["Viande hachée","1 doseur (200 ml)","1 doseur (250 ml)"],["Reblochon","5 morceaux","7 morceaux"],["Oignons","18 g","25 g"]],
+"7 fromaggio":[["Bleu","40 g","60 g"],["Camembert","2,5 morceaux","4 morceaux"],["Chèvre","1 petite tranche","1 tranche"],["Raclette","2 quarts de tranche","3 quarts de tranche"],["Parmesan","1 cuillère","2 cuillères"]],
+"Stravaganza":[["Champignons","80 g","100 g"],["Viande hachée","1/2 doseur","1 doseur (200 ml)"],["Jambon","1 demi-tranche","2 demi-tranches"],["Chorizo","6 rondelles","8 rondelles"],["Oignons","18 g","25 g"],["Tabasco","5 g","8 g"]],
+"Morfale":[["Viande hachée","1/2 doseur","1 doseur (200 ml)"],["Merguez","60 g","90 g"],["Poulet","60 g","90 g"],["Sauce barbecue","60 g","80 g"]],
+"New York":[["Champignons","90 g","110 g"],["Viande hachée","60 g","80 g"],["Chorizo","8 rondelles","10 rondelles"],["Oignons","18 g","25 g"],["Sauce burger","60 g","80 g"],["Cheddar","4 demi-tranches","6 demi-tranches"],["Poivrons","50 g","70 g"]],
+"Bolognaise":[["Viande hachée","1 doseur (200 ml)","1 doseur (250 ml)"],["Œuf","1","2"],["Persillade","6 g","10 g"]],
+"Racletta":[["Pommes de terre","140 g","160 g"],["Jambon","2 demi-tranches","3 demi-tranches"],["Raclette","6 quarts de tranche","9 quarts de tranche"],["Oignons","18 g","25 g"]],
+"Indiana":[["Crème fraîche","80 g","100 g"],["Champignons","80 g","100 g"],["Poulet","120 g","140 g"],["Poivrons","50 g","70 g"],["Sauce curry","60 g","80 g"]],
+"Calvados":[["Crème fraîche","80 g","100 g"],["Oignons","18 g","25 g"],["Camembert","2,5 morceaux","4 morceaux"],["Miel","25 g","30 g"],["Pommes en tranche fine","1/4","1/2"]],
+"Napolitaine":[["Anchois","8 filets","12 filets"],["Câpres","25 g","35 g"],["Origan","5 g","8 g"]],
+"Pacific":[["Thon","1 boîte","1 boîte"],["Œuf","1","1"],["Poivrons","50 g","70 g"],["Oignons","18 g","25 g"]],
+"Rurale":[["Crème fraîche","80 g","100 g"],["Champignons","80 g","100 g"],["Jambon","40 g","60 g"],["Lardons","50 g","70 g"],["Oignons + origan","18 g + 5 g","25 g + 8 g"]],
+"Royale barbecue":[["Merguez","70 g","90 g"],["Poulet","90 g","110 g"],["Oignons","18 g","25 g"],["Poivrons","50 g","70 g"],["Herbes de Provence","6 g","8 g"],["Sauce barbecue","30 g","40 g"]],
+"La Flamme":[["Crème fraîche","80 g","100 g"],["Olives","9","15"],["Oignons","18 g","25 g"],["Lardons","100 g","120 g"]],
+"3 Chocos":[["Crème fraîche","80 g","100 g"],["3 chocos","3/4 doseur","1 doseur"]],
+"3 Chocos ananas":[["Crème fraîche","80 g","100 g"],["3 chocos","3/4 doseur","1 doseur"],["Ananas","8 morceaux","10 morceaux"]]
+};
+const grid=document.querySelector('#grid'),search=document.querySelector('#search'),count=document.querySelector('#count'),overlay=document.querySelector('#overlay');let selected='',size=29;
+function list(){let q=search.value.toLocaleLowerCase('fr');let found=names.filter(n=>n.toLocaleLowerCase('fr').includes(q));grid.innerHTML='';count.textContent=found.length+' pizzas';found.forEach(n=>{let b=document.createElement('button');b.className='pizza';b.innerHTML='<span>'+n+'</span><span>›</span>';b.onclick=()=>openRecipe(n);grid.append(b)});if(!found.length)grid.textContent='Aucune pizza trouvée.'}
+function openRecipe(n){selected=n;size=29;document.querySelector('#modalTitle').textContent=n;document.querySelectorAll('.sizebar button').forEach(b=>b.classList.toggle('active',b.dataset.size==='29'));recipe();overlay.classList.add('open')}
+function recipe(){let r=document.querySelector('#recipe');r.innerHTML='';(recipes[selected]||[]).forEach(([name,a,b])=>{let line=document.createElement('div');line.className='recipe-row';let strong=document.createElement('strong');strong.textContent=name;let val=document.createElement('span');val.className='amount';val.textContent=size===29?a:b;line.append(strong,val);r.append(line)});document.querySelector('#note').textContent=recipes[selected]?'':'Recette à compléter : aucun grammage détaillé disponible pour cette pizza.'}
+document.querySelectorAll('.sizebar button').forEach(b=>b.onclick=()=>{size=+b.dataset.size;document.querySelectorAll('.sizebar button').forEach(x=>x.classList.toggle('active',x===b));recipe()});
+function close(){overlay.classList.remove('open')}document.querySelector('#close').onclick=close;overlay.onclick=e=>{if(e.target===overlay)close()};document.onkeydown=e=>{if(e.key==='Escape')close()};search.oninput=list;list();
+</script></body></html>
