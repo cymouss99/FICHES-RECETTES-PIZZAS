@@ -18,7 +18,7 @@ input{min-width:0;width:100%;padding:15px 16px 15px 46px;border:1px solid #ded8c
 input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b3262d18}
 .count{flex:0 0 auto;padding:8px 11px;border-radius:999px;background:#ebe6de;color:#625c54;font-size:12px;font-weight:750;white-space:nowrap}
 .alphabet{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}.letter{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 13px system-ui;cursor:pointer}.letter.active{background:var(--accent);border-color:var(--accent);color:#fff}.letter:disabled{opacity:.3;cursor:default}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
-.pizza{position:relative;min-height:74px;padding:17px 18px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);text-align:left;font:700 15px/1.25 system-ui;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 7px #30271908;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.pizza{position:relative;min-height:68px;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);text-align:left;font:700 12px/1.3 system-ui;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 7px #30271908;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 .pizza span:last-child{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f7e9e8;color:var(--accent);font-size:23px;font-weight:500;line-height:1}
 .pizza:hover{transform:translateY(-2px);border-color:#d7b4b1;box-shadow:var(--shadow)}
 .pizza:focus-visible,.close:focus-visible{outline:3px solid #b3262d55;outline-offset:3px}
@@ -44,7 +44,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b3262d18}
 .close{width:100%;padding:14px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:800 14px system-ui;letter-spacing:.04em;cursor:pointer;transition:background .15s ease}
 .close:hover{background:var(--accent-dark)}
 @media(orientation:landscape) and (min-width:700px){.dialog{width:min(1100px,98vw);max-height:calc(100dvh - 20px)}.content{overflow:auto}.sizes{gap:22px}}
-@media(max-width:600px){main{padding:10px 12px 30px}.tools{gap:8px;padding:8px 0 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pizza{min-height:66px;padding:13px 11px;font-size:13px;border-radius:12px}.pizza span:last-child{width:25px;height:25px;flex-basis:25px;font-size:21px}.overlay{padding:8px}.dialog{max-height:calc(100dvh - 16px);border-radius:16px}.dialog-head{padding:16px 16px 13px}.content{padding:13px 10px}.sizes{gap:8px}.size-title{font-size:16px;padding:9px 5px}.recipe-row{padding:9px 7px;gap:5px}.recipe-row strong,.amount{font-size:11px}.footer{padding:10px 12px 12px}.close{padding:13px}}
+@media(max-width:600px){main{padding:10px 12px 30px}.tools{gap:8px;padding:8px 0 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pizza{min-height:62px;padding:11px 10px;font-size:11px;border-radius:12px}.pizza span:last-child{width:25px;height:25px;flex-basis:25px;font-size:21px}.overlay{padding:8px}.dialog{max-height:calc(100dvh - 16px);border-radius:16px}.dialog-head{padding:16px 16px 13px}.content{padding:13px 10px}.sizes{gap:8px}.size-title{font-size:16px;padding:9px 5px}.recipe-row{padding:9px 7px;gap:5px}.recipe-row strong,.amount{font-size:11px}.footer{padding:10px 12px 12px}.close{padding:13px}}
 @media(max-width:360px){.count{font-size:11px;padding:7px 8px}.recipe-row strong,.amount{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
@@ -82,13 +82,15 @@ const recipes={
 "New York":[["Champignons","90 g","110 g"],["Viande hachée","60 g","80 g"],["Chorizo","8 rondelles","10 rondelles"],["Oignons","18 g","25 g"],["Sauce burger","60 g","80 g"],["Cheddar","4 demi-tranches","6 demi-tranches"],["Poivrons","50 g","70 g"]],
 "Bolognaise":[["Viande hachée","1 doseur (200 ml)","1 doseur (250 ml)"],["Œuf","1","2"],["Persillade","6 g","10 g"]],
 "Racletta":[["Pommes de terre","140 g","160 g"],["Jambon","2 demi-tranches","3 demi-tranches"],["Raclette","6 quarts de tranche","9 quarts de tranche"],["Oignons","18 g","25 g"]],
-"Indiana":[["Crème fraîche","80 g","100 g"],["Champignons","80 g","100 g"],["Poulet","120 g","140 g"],["Poivrons","50 g","70 g"],["Sauce curry","60 g","80 g"]],
-"Calvados":[["Crème fraîche","80 g","100 g"],["Oignons","18 g","25 g"],["Camembert","2,5 morceaux","4 morceaux"],["Miel","25 g","30 g"],["Pommes en tranche fine","1/4","1/2"]],
+"Indiana":[["Champignons","80 g","100 g"],["Poulet","120 g","140 g"],["Poivrons","50 g","70 g"],["Sauce curry","60 g","80 g"]],
+"Calvados":[["Oignons","18 g","25 g"],["Camembert","2,5 morceaux","4 morceaux"],["Miel","25 g","30 g"],["Pommes en tranche fine","1/4","1/2"]],
 "Napolitaine":[["Anchois","8 filets","12 filets"],["Câpres","25 g","35 g"],["Origan","5 g","8 g"]],
 "Pacific":[["Thon","1 boîte","1 boîte"],["Œuf","1","1"],["Poivrons","50 g","70 g"],["Oignons","18 g","25 g"]],
 "Rurale":[["Crème fraîche","80 g","100 g"],["Champignons","80 g","100 g"],["Jambon","40 g","60 g"],["Lardons","50 g","70 g"],["Oignons + origan","18 g + 5 g","25 g + 8 g"]],
 "Royale barbecue":[["Merguez","70 g","90 g"],["Poulet","90 g","110 g"],["Oignons","18 g","25 g"],["Poivrons","50 g","70 g"],["Herbes de Provence","6 g","8 g"],["Sauce barbecue","30 g","40 g"]],
 "La Flamme":[["Crème fraîche","80 g","100 g"],["Oignons","18 g","25 g"],["Lardons","100 g","120 g"]],
+"Fromage":[],
+"Jambon":[["Jambon","3 demi-tranches","5 demi-tranches"]]
 
 };
 const grid=document.querySelector('#grid'),search=document.querySelector('#search'),count=document.querySelector('#count'),overlay=document.querySelector('#overlay'),alphabet=document.querySelector('#alphabet');let selected='',activeLetter='';
@@ -113,7 +115,16 @@ function list(){
 }
 function openRecipe(n){selected=n;document.querySelector('#modalTitle').textContent=n;recipe();overlay.classList.add('open')}
 function recipe(){
-  const data=(recipes[selected]||[]).filter(([name])=>!name.toLocaleLowerCase('fr').includes('olive'));
+  const creamBase=new Set(["Dauphinoise","Indiana","Calvados","La Flamme"]);
+  let base;
+  if(selected==="Fromage"){
+    base=[["Mixe","1 petit pâton","1 gros pâton"],["Garniture","3/4 louche","1 louche"],["Fromage","110 g","130 g"]];
+  }else if(creamBase.has(selected)){
+    base=[["Mixe","1 petit pâton","1 gros pâton"],["Crème fraîche","80 g","100 g"],["Fromage","90 g","110 g"]];
+  }else{
+    base=[["Mixe","1 petit pâton","1 gros pâton"],["Garniture","3/4 louche","1 louche"],["Fromage","90 g","110 g"]];
+  }
+  const data=[...base,...(recipes[selected]||[])].filter(([name])=>!name.toLocaleLowerCase('fr').includes('olive'));
   [29,33].forEach((size,i)=>{
     const r=document.querySelector(i===0?'#recipe29':'#recipe33');r.innerHTML='';
     data.forEach(([name,a,b])=>{
@@ -123,7 +134,7 @@ function recipe(){
       line.append(strong,val);r.append(line);
     });
   });
-  document.querySelector('#note').textContent=recipes[selected]?'':'Recette à compléter : aucun grammage détaillé disponible pour cette pizza.';
+  document.querySelector('#note').textContent=recipes[selected]?'':'Recette à compléter : le PDF ne donne pas le détail des ingrédients pour cette pizza.';
 }
 function close(){overlay.classList.remove('open')}document.querySelector('#close').onclick=close;overlay.onclick=e=>{if(e.target===overlay)close()};document.onkeydown=e=>{if(e.key==='Escape')close()};search.oninput=list;list();
 </script></body></html>
