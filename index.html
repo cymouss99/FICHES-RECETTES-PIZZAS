@@ -103,7 +103,7 @@ function renderAlphabet(){
 function list(){
   const q=search.value.toLocaleLowerCase('fr');
   const found=names.filter(n=>
-    !n.toLocaleLowerCase('fr').startsWith('paysane') &&
+    !n.toLocaleLowerCase('fr').startsWith('paysan') &&
     (!activeLetter||n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').startsWith(activeLetter)) &&
     n.toLocaleLowerCase('fr').includes(q)
   ).sort((a,b)=>a.localeCompare(b,'fr'));
