@@ -96,7 +96,7 @@ function renderAlphabet(){
   alphabet.innerHTML='';
   const all=document.createElement('button');all.className='letter'+(!activeLetter?' active':'');all.textContent='TOUTES';all.onclick=()=>{activeLetter='';list()};alphabet.append(all);
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter=>{
-    const available=names.some(n=>n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').startsWith(letter));
+    const available=names.some(n=>n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').startsWith(letter));
     const b=document.createElement('button');b.className='letter'+(activeLetter===letter?' active':'');b.textContent=letter;b.disabled=!available;b.onclick=()=>{activeLetter=activeLetter===letter?'':letter;list()};alphabet.append(b);
   });
 }
@@ -104,7 +104,7 @@ function list(){
   const q=search.value.toLocaleLowerCase('fr');
   const found=names.filter(n=>
     !n.toLocaleLowerCase('fr').startsWith('paysane') &&
-    (!activeLetter||n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').startsWith(activeLetter)) &&
+    (!activeLetter||n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').startsWith(activeLetter)) &&
     n.toLocaleLowerCase('fr').includes(q)
   ).sort((a,b)=>a.localeCompare(b,'fr'));
   renderAlphabet();grid.innerHTML='';count.textContent=found.length+' pizzas';
