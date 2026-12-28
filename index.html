@@ -109,7 +109,7 @@ function renderAlphabet(){
 }
 function list(){
   const found=names.filter(n=>
-    !activeLetter||n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').startsWith(activeLetter)
+    !activeLetter||n.toLocaleUpperCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').startsWith(activeLetter)
   ).sort((a,b)=>a.localeCompare(b,'fr'));
   renderAlphabet();grid.innerHTML='';
   found.forEach(n=>{const b=document.createElement('button');b.className='pizza';b.innerHTML='<span>'+n+'</span><span>›</span>';b.onclick=()=>openRecipe(n);grid.append(b)});
